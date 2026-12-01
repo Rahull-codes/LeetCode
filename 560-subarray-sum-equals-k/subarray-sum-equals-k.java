@@ -1,20 +1,19 @@
 class Solution {
     public int subarraySum(int[] nums, int k) {
-        int n = nums.length;
-        int cumSum = 0 , result = 0;
-        HashMap<Integer , Integer> map = new HashMap<>();
-        map.put(cumSum , 1);
 
-        for(int i = 0 ; i < n ; i++){
-            cumSum += nums[i];
+        HashMap<Integer, Integer> mp = new HashMap<>();
+        mp.put(0, 1);
+        int cumsum = 0, ans = 0;
+        for (int i = 0; i < nums.length; i++) {
+            cumsum += nums[i];
 
-            if(map.containsKey(cumSum-k)){
-                result += map.get(cumSum - k);
+            if (mp.containsKey(cumsum -k )) {
+                ans += mp.get(cumsum - k);
             }
+            
+            mp.put(cumsum, mp.getOrDefault(cumsum, 0) + 1);
 
-            map.put(cumSum , map.getOrDefault(cumSum , 0) + 1);
         }
-
-        return result;
+        return ans;
     }
 }
