@@ -1,6 +1,6 @@
 class Solution {
     public int climbStairs(int n) {
-        int[] arr = new int[46];
+        int[] arr = new int[n+2];
 
         arr[0] = 0;
         arr[1] = 1;
