@@ -1,7 +1,7 @@
 class Solution {
     public void sortColors(int[] nums) {
-        int low = 0 , mid = 0 , high = nums.length - 1;
-        int temp = 0 ;
+        int low = 0, mid = 0 , high = nums.length - 1 , temp = 0 ;
+
         while(mid <= high){
             if(nums[mid] == 0){
                 temp = nums[mid];
